@@ -17,7 +17,7 @@ static const char* const kCommHost = "tr-modmenu.trmodmenu.workers.dev";   // co
 namespace Comm {
     static std::mutex mx;
     static std::vector<CommEntry> list;            // guarded by mx
-    static volatile int state = 0;                  // 0 not loaded, 1 loading, 2 loaded, 3 failed
+    static std::atomic<int> state{0};                      // 0 not loaded, 1 loading, 2 loaded, 3 failed
     static std::string error;                       // guarded by mx
     static std::set<std::string> busy, done;        // repo paths being downloaded / downloaded (mx)
     static volatile bool reloadSetups = false, reloadGhosts = false;
@@ -101,8 +101,7 @@ static void CommParse(const std::vector<uint8_t>& b, std::vector<CommEntry>& v, 
     }
 }
 static void CommRefresh() {
-    if (Comm::state == 1) return;
-    Comm::state = 1;
+    if (Comm::state.exchange(1) == 1) return;   // already loading
     std::thread([] {
         std::vector<uint8_t> b; std::string err = CommGet(Comm::fresh ? "/list?fresh=1" : "/list", 4u << 20, b); Comm::fresh = true;
         std::vector<CommEntry> v; std::string up; if (err.empty()) CommParse(b, v, up);

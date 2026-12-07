@@ -18,6 +18,7 @@
 #include <algorithm>
 #include <map>
 #include <mutex>
+#include <atomic>
 #include <thread>
 #define IMGUI_DEFINE_MATH_OPERATORS
 #include "imgui.h"

@@ -71,12 +71,20 @@ static SaveSlot_t g_origSaveSlot = nullptr;
 static double Now() { return GetTickCount64() / 1000.0; }
 static std::vector<ActivityLine> g_activity;
 static bool g_statusHud = true;   // false: menu footer / activity only, not the in-game HUD (Compare)
-static void Status(const std::string& s) {
-    g_status = s; g_statusAt = Now(); g_statusHud = true; Log("%s", s.c_str());
+// v1.0: Status() is also called from the download / share threads, so the text and the activity
+// list are guarded by a lock; the menu reads copies.
+static std::mutex g_statusMx;
+static void StatusSet(const std::string& s, bool hud) {
     SYSTEMTIME t; GetLocalTime(&t); char w[16]; snprintf(w, sizeof w, "%02d:%02d:%02d", t.wHour, t.wMinute, t.wSecond);
-    g_activity.push_back({w, s}); if (g_activity.size() > 60) g_activity.erase(g_activity.begin());
+    {
+        std::lock_guard<std::mutex> lk(g_statusMx);
+        g_status = s; g_statusAt = Now(); g_statusHud = hud;
+        g_activity.push_back({w, s}); if (g_activity.size() > 60) g_activity.erase(g_activity.begin());
+    }
+    Log("%s", s.c_str());
 }
-static void StatusCmp(const std::string& s) { Status(s); g_statusHud = false; }
+static void Status(const std::string& s) { StatusSet(s, true); }
+static void StatusCmp(const std::string& s) { StatusSet(s, false); }
 static uintptr_t ExeBase() { return (uintptr_t)GetModuleHandleA(nullptr); }
 
 static const uint8_t* GameSlot(int i) {

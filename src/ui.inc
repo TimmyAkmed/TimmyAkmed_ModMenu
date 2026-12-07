@@ -3005,7 +3005,7 @@ static void PageMisc(const Snap&) {
     });
     Sec("act", [&] {
     if (BeginCard("act", "Activity")) {
-        auto& a = Activity();
+        const auto a = Activity();
         if (a.empty()) Hint("Nothing yet. Actions you take in the menu appear here.");
         int n = 0;
         for (int i = (int)a.size() - 1; i >= 0 && n < 14; --i, ++n) {

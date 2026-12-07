@@ -157,9 +157,9 @@ static void RequestGive(int req) { g_giveRequest = req; }
 static void RequestGiveObj(int obj, int times) { g_giveObj = obj; g_giveTimes = times; g_giveRequest = 5; }
 static void RequestSpawn(int obj, int dist, int count) { g_spawnDist = dist; g_spawnCount = count; g_spawnObj = obj; }
 static int SpawnedCount() { return (int)g_spawned.size(); }
-static const std::vector<ActivityLine>& Activity() { return g_activity; }
-static std::string HudStatus() { return g_statusHud ? ((!g_status.empty() && Now() - g_statusAt < 6) ? g_status : std::string()) : std::string(); }
-static std::string CurrentStatus() { return (!g_status.empty() && Now() - g_statusAt < 6) ? g_status : std::string(); }
+static std::vector<ActivityLine> Activity() { std::lock_guard<std::mutex> lk(g_statusMx); return g_activity; }
+static std::string HudStatus() { std::lock_guard<std::mutex> lk(g_statusMx); return g_statusHud ? ((!g_status.empty() && Now() - g_statusAt < 6) ? g_status : std::string()) : std::string(); }
+static std::string CurrentStatus() { std::lock_guard<std::mutex> lk(g_statusMx); return (!g_status.empty() && Now() - g_statusAt < 6) ? g_status : std::string(); }
 static std::vector<Bookmark>& Bookmarks() { return g_marks; }
 static void RequestMark(const std::string& name) { g_markName = name; g_markReq = 1; }
 static void RequestTeleport(int i) { g_tpReq = i; }
