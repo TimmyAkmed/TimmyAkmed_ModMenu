@@ -2,8 +2,29 @@
 
 A practice and speedrun mod menu for **Tomb Raider I-III Remastered** and **Tomb Raider IV-VI Remastered** (Steam).
 
-Save states, setup and glitch recordings with input playback, a level-start speedrun timer with
-ghosts, a free camera, fly mode, trigger maps, item spawning and more, all from an in-game menu.
+Save states, recorded setups and glitches with input playback, a 3D level map, route comparison,
+a speedrun timer with ghosts and a community browser, all from an in-game menu (press **INSERT**).
+
+![The menu](docs/menu.png)
+
+## Download
+
+**[Get the latest version from the Releases page](../../releases/latest)**, then follow the install steps below.
+
+## Features
+
+- **Overview and Lara:** level timers and stats, health, weapons, ammo, items, fly mode, and a search bar for every action (Ctrl+K).
+- **3D Map:** the level's real rooms with enemies, items and triggers. Click a tile to teleport Lara there or fire its trigger.
+- **Saves:** practice save states, quick spots, and automatic reload when you fail.
+- **Compare and Training:** race two routes from the same save, and drill hard parts with Training Scenarios and their clear rate.
+- **Learn:** record setups, sequences and glitches (up to 1:30) and replay them with the inputs on screen. Take over at any moment.
+- **Speedrun:** a level-start timer, rankings for each category and ghosts to race (up to 20 minutes).
+- **Community:** download setups, sequences, glitches and ghosts shared by other players, and share your own. Every upload is reviewed before it appears.
+- **Chaos:** enemy ambushes, room warps, speed roulette and more.
+
+| 3D map | Learn | Speedrun |
+| --- | --- | --- |
+| ![3D map](docs/map.png) | ![Learn](docs/learn.png) | ![Speedrun](docs/speedrun.png) |
 
 ## Required game version
 
@@ -21,10 +42,6 @@ If your game is on a newer build, download the required one through the Steam co
    - Tomb Raider I-III Remastered: `download_depot 2478970 2478971 5075321733709810017`
 3. **Swap the files:** find the downloaded files inside `Steam\steamapps\content`. Back up your current game folder, then copy the downloaded files into your game's `steamapps\common\<Game Name>` folder.
 4. **Stop auto-updates:** right-click the game in Steam > **Properties > Updates** and set it to **Only update this game when I launch it** (or launch from the executable / keep Steam offline) so Steam doesn't overwrite your files.
-
-## Download
-
-Get the latest zip from the [Releases](../../releases/latest) page.
 
 ## Install
 
@@ -55,3 +72,19 @@ Delete `winmm.dll` from the game folder. The `TimmyAkmed Mod Menu` folder can be
   are single files you can share: put them in the matching subfolder of `TimmyAkmed Mod Menu`, inside
   the folder of their game (`TR1`, `TR2` or `TR3`).
 - Hotkeys can be changed in the menu's Settings page.
+
+## For developers
+
+The mod is a `winmm.dll` built with MinGW-w64. See [BUILDING.md](BUILDING.md) for how to build it and what each file does.
+
+The community browser talks to a server run by the project. It only lists files that were reviewed by hand,
+and nothing downloaded is ever run: files are checked and read as data.
+
+## License and credits
+
+TimmyAkmed's Mod Menu is free software under the [GNU General Public License v3](LICENSE).
+
+- [Dear ImGui](https://github.com/ocornut/imgui) by Omar Cornut (MIT, see `third_party/imgui/LICENSE.txt`)
+- [Inter](https://rsms.me/inter/) typeface by The Inter Project Authors (SIL Open Font License, see `third_party/fonts/LICENSE.txt`)
+
+Tomb Raider is a trademark of its owners. This is an unofficial fan project, not affiliated with or endorsed by them.
