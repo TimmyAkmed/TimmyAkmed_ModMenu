@@ -1,0 +1,6 @@
+*.dll
+*.o
+*.obj
+*.exe
+community_token.txt
+review_key*.txt
